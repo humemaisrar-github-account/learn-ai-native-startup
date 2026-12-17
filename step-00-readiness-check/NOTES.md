@@ -65,6 +65,13 @@ Done when: my four founder checks and my toolkit decision are written in this fi
 - Commit and push rule: `.claude/settings.local.json` (git-ignored) denies `git commit`, `git push` and setting secrets, and asks before any deploy, rollback, delete or remote migration. Tested: `git commit --dry-run` was refused.
 - Skill self-tests, run on Windows: work-checker passed 47 of 51 (failed: checks `venture/CLAUDE.md` when the checklist names it; finds a file the checklist names inside `venture/`; a key in a git-ignored, untracked `.dev.vars` is not an exception; `--run` reports a passing typecheck). practice-questions stopped with a `FileNotFoundError` during its mock-sitting test. So this checklist item isn't met yet, and I won't trust either skill's code half until it is fixed.
 
+### Windows retest (17 December 2026)
+
+Both failures reproduced. The fixes standardized paths in checker reports, selected npm.cmd on Windows, corrected the generated mock's answer path and used UTF-8 for practice fixtures. Both self-tests now pass in Codex on Windows.
+
+- `python .agents/skills/work-checker/scripts/check.py selftest` — 51 of 51 passed.
+- `python .agents/skills/practice-questions/scripts/practice.py selftest` — 33 of 33 passed.
+
 ## Decision
 
 - I have written code before, but I chose not to take the toolkit tests. I start at **step 1** and do the whole Founder's Toolkit (steps 1 to 6), so the basics are learned the academy's way before the Idea stage.

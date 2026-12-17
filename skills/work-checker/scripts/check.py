@@ -126,7 +126,7 @@ def walk(folder):
     for root, dirs, files in os.walk(folder):
         dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
         for f in sorted(files):
-            yield os.path.join(root, f)
+            yield os.path.join(root, f).replace(os.sep, "/")
 
 def read(p):
     try: return open(p, encoding="utf-8", errors="replace").read()
@@ -454,7 +454,8 @@ def git_findings(step, n):
 
 def run_findings(n):
     out = []
-    if not shutil.which("npm"):
+    npm = shutil.which("npm.cmd" if os.name == "nt" else "npm")
+    if not npm:
         return [(None, "Typecheck and tests", "npm isn't installed here (the chat tab can't run them): run the check in Claude Code or Codex in your fork")]
     pkgs = product_jsons()
     if not pkgs: return [(None, "Typecheck and tests", "no package.json in venture/product/")]
@@ -466,7 +467,7 @@ def run_findings(n):
             out.append((None, f"`{d}`: typecheck and tests", "node_modules is missing: approve `npm install` there first (or run the check without --run)")); continue
         for s in ("typecheck", "test"):
             if s not in sc: continue
-            cmd = ["npm", "test", "--", "--run"] if s == "test" else ["npm", "run", s]
+            cmd = [npm, "test", "--", "--run"] if s == "test" else [npm, "run", s]
             code, text = run_cmd(cmd, d)
             out.append((code == 0, f"`{d}`: `npm {'run ' if s != 'test' else ''}{s}` passes", f"`npm {s}` in `{d}` exited with code {code}. " + error_lines(text)))
             summary = " / ".join(l.strip() for l in tail(text, 40) if re.search(r"(?i)(tests?\s+\d|passed|failed|error TS|Test Files)", l))[:400]
@@ -593,7 +594,8 @@ def stepcheck_report(step, run, live=False, url=None):
     rows = []
     for f, optional in required_files(step, n):
         where = find_file(step, f)
-        rows.append((True if where else (None if optional else False), f"`{f}`" + (f" (found at `{where}`)" if where and where.rstrip('/') != f.rstrip('/') and where != os.path.join(step, f) else ""),
+        if where: where = where.replace(os.sep, "/")
+        rows.append((True if where else (None if optional else False), f"`{f}`" + (f" (found at `{where}`)" if where and where.rstrip('/') != f.rstrip('/') and where != os.path.join(step, f).replace(os.sep, "/") else ""),
                      "missing: fine only if the checklist's other way applies to you (see its line)" if optional else f"`{f}` is missing (looked from the fork root, in the step folder and in venture/)"))
     if rows: sections.append(("Files the checklist names", rows))
     sections.append(("NOTES.md", notes_findings(step, n)))

@@ -125,8 +125,8 @@ def sitting_finished(source):
     return os.path.exists(path) and re.search(r"^Finished: ", open(path, encoding="utf-8").read(), re.M) is not None
 
 def answers_file(source):
-    source = source.rstrip("/")
-    if "/work/" in source + "/" and source.split("/").count("work"): return os.path.join(source, "my-answers.md")
+    source = os.path.normpath(source)
+    if os.path.basename(os.path.dirname(source)) == "work": return os.path.join(source, "my-answers.md")
     # Step 54 keeps the learner's own files in work/: Mock A's answers in work/mock-a/my-answers.md, never in the mock's folder.
     step, name = os.path.split(source)
     return os.path.join(step, "work", name, "my-answers.md")
@@ -335,15 +335,15 @@ def selftest():
     qs = "".join(f"**{n}.** Scenario {n}: what should she do? *Choose {'two' if n == 4 else 'one'}.*\n\n{opts('ABCD'[n % 4], 0)}\n\n" for n in range(1, 6))
     ans = "".join(f"**{n}. {'A, C' if n == 4 else 'ABCD'[n % 4]}.** Because. (A) no. (B) no. (C) no. (D) no. *Domain {1 + n % 2}, Test domain ({1 + n % 2}.{n} An objective).* Re-read: [Key concepts](#key-concepts)\n\n" for n in range(1, 6))
     step = os.path.join(root, "step-01-test"); os.makedirs(step)
-    open(os.path.join(step, "README.md"), "w").write(f"# Step 01\n\n## Learn first\n\n- [Lesson one]({url})\n\n## Practice questions\n\n{qs}### Answers\n\n<details>\n\n{ans}</details>\n\n## Submission checklist\n")
+    open(os.path.join(step, "README.md"), "w", encoding="utf-8").write(f"# Step 01\n\n## Learn first\n\n- [Lesson one]({url})\n\n## Practice questions\n\n{qs}### Answers\n\n<details>\n\n{ans}</details>\n\n## Submission checklist\n")
     mock = os.path.join(root, "step-54-timed-practice", "work", "mock-c"); os.makedirs(mock)
     os.makedirs(os.path.join(root, "step-54-timed-practice", "mock-a"))
-    for f in ("questions.md", "answers.md"): open(os.path.join(root, "step-54-timed-practice", "mock-a", f), "w").write("# Mock A\n\n" + (qs if f == "questions.md" else ans))
-    open(os.path.join(mock, "questions.md"), "w").write("# Generated Mock C\n\n" + qs)
-    open(os.path.join(mock, "answers.md"), "w").write("# Answers\n\n" + ans)
+    for f in ("questions.md", "answers.md"): open(os.path.join(root, "step-54-timed-practice", "mock-a", f), "w", encoding="utf-8").write("# Mock A\n\n" + (qs if f == "questions.md" else ans))
+    open(os.path.join(mock, "questions.md"), "w", encoding="utf-8").write("# Generated Mock C\n\n" + qs)
+    open(os.path.join(mock, "answers.md"), "w", encoding="utf-8").write("# Answers\n\n" + ans)
     try:
         os.makedirs(os.path.join(root, "docs", "classes"))
-        open(os.path.join(root, "docs", "classes", "class-01.md"), "w").write("# Class 1\n\n**Steps:** [Step 01](../../step-01-test/README.md) · 3 hours\n")
+        open(os.path.join(root, "docs", "classes", "class-01.md"), "w", encoding="utf-8").write("# Class 1\n\n**Steps:** [Step 01](../../step-01-test/README.md) · 3 hours\n")
         c, o = run("which", "class", "1"); case("which turns 'class 1' into its steps", "step-01-test: 5 questions" in o)
         c, o = run("count", "step 1"); case("'step 1' finds the step folder", "5 questions" in o)
         c, o = run("count", "step-01-test"); case("count finds 5 questions and the choose-two", "5 questions" in o and "Choose-two questions: 4" in o)
@@ -374,20 +374,20 @@ def selftest():
         c, o = run("mock-answer", "mock c", "2", "--given", "C"); case("an answer after finishing is refused", c != 0)
         p = os.path.join(root, "step-54-timed-practice/work/mock-c/my-answers.md"); os.remove(p)
         run("mock-begin", "mock c")
-        t = open(p).read(); open(p, "w").write(re.sub(r"Started: \S+", "Started: 2000-01-01T00:00:00+00:00", t))
+        t = open(p).read(); open(p, "w", encoding="utf-8").write(re.sub(r"Started: \S+", "Started: 2000-01-01T00:00:00+00:00", t))
         c, o = run("mock-answer", "mock c", "1", "--given", "B"); case("an answer after 180 minutes is refused", c != 0 and "Time is up" in o)
         quiz = {"quiz": {"path": "x/lesson-one.quiz.yaml", "questions": [{"question": "Which is safest?", "options": ["One", "Two", "Three", "Four"], "answer": 2, "explanation": "Three is safest.", "rationales": ["One is risky.", "Two is risky.", None, "Four is risky."]}]}}
         page = "<html><title>Lesson one | Book</title><script>self.__next_f.push([1," + json.dumps(json.dumps(quiz)) + "])</script></html>"
-        open(os.path.join(root, "page.html"), "w").write(page)
+        open(os.path.join(root, "page.html"), "w", encoding="utf-8").write(page)
         c, o = run("book", "step-01-test", "--html", "page.html"); case("book copies a lesson's quiz from a saved page", "Saved 1 book questions" in o)
         c, o = run("check", "step-01-test/work/book-questions", "1", "--given", "C"); case("book questions keep the book's answer", "RIGHT. The answer is C" in o and "Lesson one" in o)
         ext = os.path.join(step, "work", "extra", "set-1"); os.makedirs(ext)
-        open(os.path.join(ext, "questions.md"), "w").write("# Extra\n\n> 🤖 Claude-written on today.\n\n" + qs.replace("Scenario", "A different case about a clinic"))
-        open(os.path.join(ext, "answers.md"), "w").write("# Answers\n\n" + ans.replace("Re-read: [Key concepts](#key-concepts)", "Re-read: none"))
+        open(os.path.join(ext, "questions.md"), "w", encoding="utf-8").write("# Extra\n\n> 🤖 Claude-written on today.\n\n" + qs.replace("Scenario", "A different case about a clinic"))
+        open(os.path.join(ext, "answers.md"), "w", encoding="utf-8").write("# Answers\n\n" + ans.replace("Re-read: [Key concepts](#key-concepts)", "Re-read: none"))
         c, o = run("validate", "step-01-test/work/extra/set-1"); case("validate refuses answers with no Re-read link", c != 0 and "must end with a Re-read: link" in o)
-        open(os.path.join(ext, "answers.md"), "w").write("# Answers\n\n" + ans.replace("(1.", "(9.").replace("Domain 1,", "Domain 9,").replace("(2.", "(9.").replace("Domain 2,", "Domain 9,"))
+        open(os.path.join(ext, "answers.md"), "w", encoding="utf-8").write("# Answers\n\n" + ans.replace("(1.", "(9.").replace("Domain 1,", "Domain 9,").replace("(2.", "(9.").replace("Domain 2,", "Domain 9,"))
         c, o = run("validate", "step-01-test/work/extra/set-1"); case("validate refuses Domain 9 (Part II's), keeping to Domains 1 to 8", c != 0 and "Domains 1 to 8" in o)
-        open(os.path.join(ext, "answers.md"), "w").write("# Answers\n\n" + ans.replace("Re-read: [Key concepts](#key-concepts)", f"Re-read: [Lesson one]({url})"))
+        open(os.path.join(ext, "answers.md"), "w", encoding="utf-8").write("# Answers\n\n" + ans.replace("Re-read: [Key concepts](#key-concepts)", f"Re-read: [Lesson one]({url})"))
         c, o = run("validate", "step-01-test/work/extra/set-1"); case("validate passes a well-formed set", c == 0 and "READY" in o)
     finally:
         import shutil; shutil.rmtree(root, ignore_errors=True)
