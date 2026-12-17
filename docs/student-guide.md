@@ -117,6 +117,8 @@ Every class ends the same way: a **progress commit**, your work so far checked, 
 > [!IMPORTANT]
 > **One human and AI can build a startup.** Your AI, Claude Code (or Codex), plays three roles: your **co-founder**, who challenges your thinking; your **developer**, who builds, tests and deploys; and your **domain expert**, who teaches you the field. You bring the judgment, the trust and the relationships, and you decide, approve and commit.
 
+**Our mission.** We are developing Proactive, Always-on, and Ambient Vertical AI Workers using an open technology stack. Our ambitious goal is to build industry-specific AI products that meet or beat Anthropic’s Claude Duet and OpenAI Dots in their respective verticals, offering businesses greater flexibility, lower costs, and full control over their AI infrastructure.
+
 So this class teaches three capabilities at the same time:
 
 - **Build with AI.** You direct your AI from your own spec and failure tests, read every diff and commit only what you have read. The product you build is a **Universal AI Application**: one core you own, reachable inside Claude and ChatGPT as an MCP connector and an MCP App, and running on its own as a durable AI Worker.
