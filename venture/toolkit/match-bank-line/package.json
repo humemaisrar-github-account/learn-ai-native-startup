@@ -1,0 +1,19 @@
+{
+  "name": "match-bank-line",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Step 3: match a bank line to a recorded transaction, built from a spec and failure tests",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
