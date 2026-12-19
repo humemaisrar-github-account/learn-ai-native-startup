@@ -6,7 +6,7 @@ Route: On my own
 
 ## What I did
 
-- Created `venture/`: `CLAUDE.md` (working name, two sentences on Ledger Desk, the rules every session follows, how my AI co-founder works with me), `AGENTS.md` (points Codex to `CLAUDE.md`), `docs/decision-log.md` (two decisions so far) and `evidence/.gitkeep`.
+- Created `venture/`: `CLAUDE.md` (working name, two sentences on Ledger Desk, the rules every session follows, how my AI co-founder works with me), `AGENTS.md` (points Codex to `CLAUDE.md`), `docs/decision-log.md` (three decisions so far) and `evidence/.gitkeep`.
 - Wrote a four-part brief for my founder bio, and improved `venture/founder-bio.md` in three Dr. Gilsdorf rounds.
 
 ## What Claude may run without asking
