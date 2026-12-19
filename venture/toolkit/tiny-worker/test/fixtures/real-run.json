@@ -1,0 +1,112 @@
+[
+  {
+    "status": "requires_action",
+    "usage": {
+      "total_tokens": 236,
+      "total_input_tokens": 215,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 215
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 21,
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 0,
+      "initial_input_tokens": 215
+    },
+    "created": "2026-12-18T15:49:31Z",
+    "updated": "2026-12-18T15:49:31Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqQBCqEBAVjVB3uzhf/2yiYXzngIBu4pCJGig+73p7b8p4KrFWaiR9gWeim8Vq7tkUqjuG6f7A/Mbyim8eezJlJjyC1vre7nlRLkzkg6qupyzK6ACwBJd8IP2wpZuIRoZoHB1ACLdm2AW4FXIJpgOelp8g48BcC/BNVJZ5kGbxHGa1ZOSToI3+gUGfwP9DPP9nse6QaBr8H95UqZkPbQ1VX/j9bHAGQ=",
+        "type": "thought"
+      },
+      {
+        "id": "call_9754960837836828553",
+        "type": "function_call",
+        "name": "lookupCategories",
+        "arguments": {
+          "shopId": "corner-kiryana-store"
+        }
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-3.5-flash-lite",
+    "sdkHttpResponse": {
+      "headers": {
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "content-encoding": "gzip",
+        "content-type": "application/json",
+        "date": "Fri, 18 Dec 2026 15:49:31 GMT",
+        "server": "scaffolding on HTTPServer2",
+        "server-timing": "gfet4t7; dur=584",
+        "transfer-encoding": "chunked",
+        "vary": "Origin, X-Origin, Referer",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "0"
+      },
+      "responseInternal": {}
+    },
+    "continuation_ids": []
+  },
+  {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 699,
+      "total_input_tokens": 605,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 605
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 94,
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 0,
+      "initial_input_tokens": 605
+    },
+    "created": "2026-12-18T15:49:37Z",
+    "updated": "2026-12-18T15:49:37Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqQBCqEBAVjVB3shDGMui+tbm007QsJ5/oCri3bkzi6rAGANUJp1ArVbkxyubhVUVy7gyXZPNjHXHZcmgDYb9NgM3wIP9SEuj+nvsTTiYB0nOhG0P4Z7Pgx6C82AM8UrsuX9rWeWcATctMgylZAOtnXnP2nGGqrZ1gvVFhza2RQk7ZwdRTiTDy6SrmfTwtx2s3nyzRwtSz1xvVYtTEtx4dtsZV5blkA=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "I suggest categorizing this bank line under **5000 (Stock purchases)**.\n\nThis transaction is a debit (outflow) to \"WHOLESALE RICE TRADERS,\" which matches the description for buying goods like rice from a wholesaler to resell in your kiryana shop. \n\nPlease confirm with the shop owner that this 12,500.00 payment was specifically for inventory/stock rather than equipment or a personal withdrawal.",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-3.5-flash-lite",
+    "sdkHttpResponse": {
+      "headers": {
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "content-encoding": "gzip",
+        "content-type": "application/json",
+        "date": "Fri, 18 Dec 2026 15:49:37 GMT",
+        "server": "scaffolding on HTTPServer2",
+        "server-timing": "gfet4t7; dur=6501",
+        "transfer-encoding": "chunked",
+        "vary": "Origin, X-Origin, Referer",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "0"
+      },
+      "responseInternal": {}
+    },
+    "continuation_ids": [],
+    "output_text": "I suggest categorizing this bank line under **5000 (Stock purchases)**.\n\nThis transaction is a debit (outflow) to \"WHOLESALE RICE TRADERS,\" which matches the description for buying goods like rice from a wholesaler to resell in your kiryana shop. \n\nPlease confirm with the shop owner that this 12,500.00 payment was specifically for inventory/stock rather than equipment or a personal withdrawal."
+  }
+]

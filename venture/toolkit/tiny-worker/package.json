@@ -1,0 +1,24 @@
+{
+  "name": "tiny-worker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Step 2: a tiny AI Worker for Ledger Desk - one tool, a capped loop and a trace",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "tsx src/run.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@google/genai": "^3.11.1"
+  }
+}
