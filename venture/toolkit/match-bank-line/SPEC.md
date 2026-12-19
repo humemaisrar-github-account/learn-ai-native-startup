@@ -10,11 +10,12 @@ The function receives one bank line and a list of recorded transactions to compa
 
 Amounts are signed: a purchase or payment is positive, and a refund is negative. Dates are ISO dates ("YYYY-MM-DD").
 
-It returns one of three outcomes: one matching transaction, no match, or an ambiguous result when multiple transactions satisfy the matching rules. A bank line in another currency is returned as a fourth outcome, "needs review", with no automatic match.
+It returns one of four outcomes: `matched` with the single matching transaction, `no_match` when no transaction qualifies, `ambiguous` when multiple transactions qualify, or `needs_review` when the bank line is in a currency different from the business's currency.
 
 ## Matching rules
 
 - The bank line and recorded transaction must have the same amount.
+- The bank line and recorded transaction must use the same currency for an automatic match.
 - Their dates must be no more than three days apart.
 - If the bank line includes a reference, the recorded transaction must have the same reference.
 
@@ -25,17 +26,19 @@ It returns one of three outcomes: one matching transaction, no match, or an ambi
 - Do not match a partial bank payment to a recorded invoice for its full amount. If the amounts differ, return no match.
 - Do not match a refund bank line to a recorded purchase just because the amounts have the same magnitude. Match it only to a recorded refund that meets all matching rules; otherwise, return no match.
 - If the bank line is in a currency different from the business's own currency (the currency of its recorded transactions), return no automatic match and leave the line for human review.
+- If the recorded transactions contain more than one currency, the business currency cannot be determined from this input. Return `needs_review` without attempting an automatic match, even if a transaction uses the bank line's currency.
 
 ## Cases
 
-1. **Unique match.** A bank line of PKR 12,500.00 dated 3 March with reference "INV-1042", and a recorded transaction of PKR 12,500.00 dated 2 March with reference "INV-1042" → that transaction is returned as the single match.
-2. **Date exactly three days apart (boundary).** A bank line dated 5 March and a recorded transaction dated 8 March, with the same amount, currency and reference → match, because the dates are no more than three days apart.
-3. **Date more than three days apart.** A bank line dated 5 March and a recorded transaction dated 9 March, with the same amount, currency and reference → no match, because they are four days apart.
-4. **Different references.** A bank line with reference "INV-1042" and a recorded transaction of the same amount and currency dated one day earlier with reference "INV-1043" → no match, because the bank line has a reference and it does not match.
-5. **Two possible matches (ambiguous).** A bank line of PKR 4,000.00 dated 14 March with no reference, and two recorded transactions of PKR 4,000.00 dated 13 March and 15 March → ambiguous result; the function does not choose between them.
-6. **Split payment.** A bank line of PKR 5,000.00 against a recorded invoice of PKR 15,000.00 → no match, because the amounts differ.
-7. **Refund.** A refund bank line of PKR 8,000.00 dated 10 March, and the only recorded transaction of that amount is a purchase dated 9 March with no recorded refund meeting the rules → no match; a refund is matched only to a recorded refund that meets all matching rules.
-8. **Different currency.** A bank line of USD 100.00 while the business's recorded transactions are in PKR → no automatic match; the line is left for human review.
-9. **Refund with a recorded refund.** A refund bank line of PKR 8,000.00 dated 10 March and a recorded refund of PKR 8,000.00 dated 9 March, with the same currency and no conflicting reference → match, because a refund is matched to a recorded refund that meets all matching rules.
+1. **Unique match.** A bank line for PKR 12,500.00 dated `2026-03-03` with reference `INV-1042` is compared with a recorded transaction for PKR 12,500.00 dated `2026-03-02` with the same reference. A different transaction for PKR 9,000.00 dated `2026-03-01` has reference `INV-1039`. Expected result: return the PKR 12,500.00 transaction as the single match.
+2. **Date exactly three days apart (boundary).** A bank line dated `2026-03-05` and a recorded transaction dated `2026-03-08` have the same amount, currency, and reference. Expected result: match; three days is within the allowed limit.
+3. **Date more than three days apart.** A bank line dated `2026-03-05` and a recorded transaction dated `2026-03-09` have the same amount, currency, and reference. Expected result: `no_match`; the dates are four days apart.
+4. **Different references.** A bank line dated `2026-03-05` with reference `INV-1042` and a transaction dated `2026-03-04` with reference `INV-1043` have the same amount and currency. Expected result: `no_match`; a provided reference must match.
+5. **Two possible matches (ambiguous).** A bank line for PKR 4,000.00 dated `2026-03-14` has no reference. Two recorded transactions for PKR 4,000.00 are dated `2026-03-13` and `2026-03-15`, and neither has a reference. Expected result: `ambiguous`; do not choose one.
+6. **Split payment.** A bank line for PKR 5,000.00 dated `2026-03-06` is compared with an invoice recorded for PKR 15,000.00 on the same date. Expected result: `no_match`; the amounts differ.
+7. **Refund versus purchase.** A refund bank line for -PKR 8,000.00 dated `2026-03-10` is compared with a purchase for PKR 8,000.00 dated `2026-03-09`. Expected result: `no_match`; a refund must not match a purchase with the same amount magnitude.
+8. **Different currency.** A bank line for USD 100.00 dated `2026-03-12` is compared with a recorded PKR 100.00 transaction on the same date. Expected result: `needs_review`; do not make an automatic match across currencies.
+9. **Refund with a recorded refund.** A refund bank line for -PKR 8,000.00 dated `2026-03-10` is compared with a recorded refund for -PKR 8,000.00 dated `2026-03-09`; neither has a reference. Expected result: return the recorded refund as the single match.
+10. **Mixed recorded currencies.** A bank line for USD 100.00 dated `2026-03-12` is compared with a list containing a USD 100.00 transaction and a PKR 100.00 transaction, both dated `2026-03-12`. Expected result: `needs_review`; the mixed list does not establish the business currency, so do not automatically match the USD transaction.
 
 

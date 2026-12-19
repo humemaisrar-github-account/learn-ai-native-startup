@@ -110,3 +110,13 @@ it("case 9: matches a refund bank line to a recorded refund that satisfies every
 
   expect(run(bankLine, [refund])).toMatchObject({ status: "matched", transaction: refund });
 });
+
+// Case 10: mixed recorded currencies do not establish the business currency,
+// even when one transaction otherwise matches the bank line exactly.
+it("case 10: requests review when recorded transactions use mixed currencies", () => {
+  const bankLine: BankLine = { amount: 100, date: "2026-03-12", currency: "USD" };
+  const usdTransaction: BankLine = { amount: 100, date: "2026-03-12", currency: "USD" };
+  const pkrTransaction: BankLine = { amount: 100, date: "2026-03-12", currency: "PKR" };
+
+  expect(run(bankLine, [usdTransaction, pkrTransaction])).toMatchObject({ status: "needs_review" });
+});

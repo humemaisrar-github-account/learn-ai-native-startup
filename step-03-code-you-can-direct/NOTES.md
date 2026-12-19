@@ -1,5 +1,62 @@
 Done when: I have written a one-page spec with at least six cases, including at least two awkward cases, and hand-written failing tests before any code; the matching function passes all unchanged tests; the tests were committed before the code or their order is explained in NOTES.md; and REVIEW.md uses the checklist to record one real mistake in the agent-written code that I caught.
 
+Route: On my own
+
+# Step 3 notes: Code You Can Direct
+
+## What I did
+
+- Wrote `venture/toolkit/match-bank-line/SPEC.md` by hand: one page with the inputs and four outcomes (`matched`, `no_match`, `ambiguous`, `needs_review`), the matching rules (same signed amount, same currency, dates within three days, the reference if the bank line has one) and 10 cases, including the awkward ones: two possible matches, a split payment, a refund against a purchase, a foreign currency, a refund against a recorded refund, and a mixed-currency list.
+- Wrote `match.test.ts` myself, one failing test per case (cases 1 to 9), before any code, and committed it with the spec in `1262af1`. I watched every test fail before any code existed.
+- Asked Codex to write `match.ts` until every test passed, without changing any test.
+- Reviewed `match.ts` with the checklist and caught a real mistake: `Date.parse` turned `2026-02-30` silently into `2026-03-02` and threw `RangeError` on a garbage date. I decided and applied the fix: a strict date check, and an invalid date returns `no_match`.
+- Asked for a strict review against the spec, which found a second gap: the business currency was inferred from the transaction list, so a mixed PKR+USD list could auto-match a USD bank line. I chose the rule: a mixed list returns `needs_review`, and the signature and cases 1 to 9 stay unchanged. I added Case 10 to `SPEC.md`, test 10 to `match.test.ts`, and the guard to `match.ts`.
+- All 10 tests pass and `npm run typecheck` is clean. Wrote `REVIEW.md` and answered all 10 practice questions.
+
+## Tests came before the code
+
+- Cases 1 to 9 and their tests were committed in `1262af1` before `match.ts` existed.
+- Case 10 was added during the review round, after the first version of `match.ts`, and before the mixed-currency guard was written. The first version would have auto-matched the USD transaction in case 10, because its check only asked whether any transaction used the bank line's currency. No existing test was changed, skipped or deleted.
+
+## Dr. Gilsdorf review
+
+This is a process review of my work, not an official Board grade.
+
+**Round 1**
+
+- **Correctness: 8/10.** Evidence: 9 of 9 tests passed and the typecheck was clean, but two gaps passed the tests. The first `match.ts` used `Date.parse`, which silently turned `2026-02-30` into `2026-03-02` and threw `RangeError` on `not-a-date` (`REVIEW.md`, "The mistake I caught"). It also worked out the business currency from the transaction list, so a mixed PKR+USD list let a USD bank line auto-match a USD transaction (`REVIEW.md`, "Second finding"). Neither case was in `SPEC.md` and neither was tested.
+- **Safety, tenant isolation and privacy: 9.5/10 for this toolkit function.** Evidence: no keys, `.env`, personal details or customer data in the folder or the diff; all names and amounts in `SPEC.md` and `match.test.ts` are made-up; the function only compares plain objects and touches no network, database or file.
+- **Clarity: 9/10.** Evidence: `SPEC.md` is one page with inputs, four outcomes, rules and cases, and `match.test.ts` names each case; but the spec did not say what the business currency is when the list is mixed, and `REVIEW.md` did not yet record the fixed state.
+
+**Round 2 (after both fixes)**
+
+- **Correctness: 9.5/10.** Evidence: 10 of 10 tests pass (`npm test`), `npm run typecheck` is clean; `dayNumber` checks the `YYYY-MM-DD` shape and that the date is a real calendar date, returning `null` for an invalid one; `matchBankLine` returns `needs_review` when the transaction list has more than one currency (`SPEC.md` Case 10, `match.test.ts` case 10, `match.ts`). Checked by hand: `2026-02-30`, `2025-02-29`, `2026-13-01` and `not-a-date` return `no_match`, and `2024-02-29` still matches.
+- **Safety, tenant isolation and privacy: 9.5/10.** Evidence: same as round 1, checked again on the final files; no secrets or personal details in the diff; the function still has no network, database or file access.
+- **Clarity: 9.5/10.** Evidence: `SPEC.md` now has the mixed-currency rule and Case 10; `REVIEW.md` records both findings, the fixes and the checks; this file records the decisions and their evidence.
+
+Open items: the extra gaps listed in `REVIEW.md` (empty list, a bank line reference against a transaction with no reference, three or more candidates, an invalid date) are not spec cases and have no tests; they are written down there for later.
+
 ## Test assertion exercise
 
 A test passes when the actual value matches the expected value. If the actual value is 4 and the expected value is 5, the test fails because the values differ.
+
+## Practice questions
+
+Practice: 10 of 10 (1 A, 2 B, 3 C D, 4 D, 5 A, 6 B, 7 C, 8 A, 9 D, 10 C)
+Missed: none
+
+## Instruction 6: Talk it through with my co-founder
+
+I asked which failure would hurt a customer most that we had not tested yet. The answer was a mixed-currency transaction list: the first version worked out the business currency from the list, so if it held both PKR and USD, a USD bank line would automatically match a USD transaction, even though the business does not keep its books in USD. I decided the rule myself: a mixed list cannot establish the business currency, so the function returns `needs_review` without an automatic match, and the signature and the original nine tests stay unchanged. I added Case 10 to `SPEC.md` and `match.test.ts`, and `match.ts` got the guard. The decision is in `venture/docs/decision-log.md`.
+
+The part of the code I must be able to explain before trusting it: `matchBankLine`'s currency check (how it decides between `needs_review` and matching), `isCandidate` (the four matching rules), and `dayNumber` (why an impossible date like `2026-02-30` is rejected).
+
+## What I would do differently
+
+- I would put a bad-date case and a mixed-currency case in `SPEC.md` and the tests before the first build, so the tests would catch what I later found in review. I would also write down in the spec what "the business's currency" means when the transaction list is mixed.
+
+## Reflection
+
+- What I learned: I learned the build method: the spec and the failing tests are mine, the AI writes the code until they pass, and reviewing with a checklist catches what the tests miss. My review caught `Date.parse` turning a typo date into a different real day, and the strict review caught a currency gap none of the nine tests covered.
+- What was hard, and how I got past it: It was hard to trust that passing tests meant the code was right. I tried bad dates myself (`2026-02-30`, `not-a-date`) and read the currency check line by line against `SPEC.md` until I could say why a mixed list slipped through.
+- What I will learn next on my own: I want to read TypeScript well enough to review a small module without help, and to list awkward inputs (bad dates, mixed currencies, empty lists) in a spec before writing the tests.
