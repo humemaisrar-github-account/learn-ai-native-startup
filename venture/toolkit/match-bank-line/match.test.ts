@@ -120,3 +120,15 @@ it("case 10: requests review when recorded transactions use mixed currencies", (
 
   expect(run(bankLine, [usdTransaction, pkrTransaction])).toMatchObject({ status: "needs_review" });
 });
+
+// Case 11 (regression): an invalid date never matches and never throws. An impossible
+// date such as 2026-02-30 must not roll over to 2026-03-02.
+it("case 11: does not match or throw on an invalid date", () => {
+  const transaction: BankLine = { amount: 12500, date: "2026-03-02", currency: "PKR", reference: "INV-1042" };
+  const impossibleDate: BankLine = { amount: 12500, date: "2026-02-30", currency: "PKR", reference: "INV-1042" };
+  const garbageDate: BankLine = { amount: 12500, date: "not-a-date", currency: "PKR", reference: "INV-1042" };
+
+  expect(run(impossibleDate, [transaction])).toMatchObject({ status: "no_match" });
+  expect(run(transaction, [impossibleDate])).toMatchObject({ status: "no_match" });
+  expect(run(garbageDate, [transaction])).toMatchObject({ status: "no_match" });
+});
