@@ -109,6 +109,12 @@ Each idea has its steps. You choose one vertical, one body of work, and decide w
 
 > **AI Workers are the means. Trusted outcomes are the value. Human accountability is the foundation.**
 
+Three more lines guide how you work in this academy:
+
+- **Humans define intent. AI Workers execute. Humans verify outcomes.** How people and AI Workers share the work.
+- **Build. Govern. Verify. Improve.** How you look after an AI Worker over its whole life. The [Panaversity AI Method](docs/panaversity-ai-method.md#what-each-step-leaves-behind) shows the steps where you do each part.
+- **The platforms are rented. The knowledge and the controls are yours.** Why you keep the knowledge, the rules and the tests yourself, whatever model or platform runs the work.
+
 ## Why a venture-building academy
 
 Building is no longer the hard part. With Claude Code (or Codex) as co-founder, developer and domain expert, one founder can often ship in weeks what used to take a team months, though production engineering, regulation and professional judgment still set real limits. So the founders who win are the ones who choose well what to build, prove it with real people before they build it, keep every worker earning more than it costs, and build a company that keeps running when they step out of the loop.
@@ -502,7 +508,7 @@ This academy follows the **Panaversity AI Method** ([How the Panaversity team wo
 - [Work with your coding agent and GitHub Desktop](docs/your-coding-agent-and-github-desktop.md): the Code tab of Claude Desktop (or Codex or OpenCode) beside GitHub Desktop, set up once, the ten moves of every step, and prompts for each moment
 - [Privacy and evidence](docs/privacy-and-evidence.md): the rules for real people's data, and proving your evidence is real
 - [Costs](docs/costs.md): what you pay for, the limits to set first, and cleanup
-- [The Quratulain Zero-Cost AI Workflow](docs/quratulain-zero-cost-ai-workflow.md): how to build for $0 with Codex on ChatGPT's free plan and a free AI API
+- [The Quratulain Zero-Cost AI Workflow](docs/quratulain-zero-cost-ai-workflow.md): how to build for $0 with Codex on ChatGPT's free plan or OpenCode with a free model, hosted or local, and a free AI API
 - [The Universal AI Application](docs/universal-ai-application.md): what it is, why it matters now, what you own, the architecture layer by layer, one request traced through it and the steps that build each part
 - [How to Become a Forward Deployed Engineer](docs/becoming-an-fde.md): the FDE role, skills, hiring and a first 90-day deployment, with a seven-step playbook for becoming an insider in an industry; adapted with permission from Muhammad Usman Akbar's seminar
 - [The Domain Switch Fork](docs/domain-switch-fork.md): after Part IV (or step 51, if you stop at Part I), turn your finished Ledger Desk into your own company or a client's solution: what you keep, rewrite and redo, the domains you can choose and the types of problem you can solve
