@@ -1,0 +1,2 @@
+# Copy this file to .dev.vars and paste the connection string for the ledger_desk_worker role.
+NEON_DATABASE_URL=postgresql://ledger_desk_worker:<password>@<host>/neondb?sslmode=require
