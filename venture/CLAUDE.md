@@ -1,7 +1,14 @@
-# Ledger Desk (working name)
+# Ledger Desk
 
-Ledger Desk keeps the accounting books for small businesses and retailers and closes them every month.
-It is an AI-native services firm: AI Workers do the bookkeeping, and a qualified professional checks what customers rely on.
+Ledger Desk keeps the books for one-outlet neighbourhood kiryana/grocery shops (1–5 staff, cash and bank) and closes them every month with a profit-and-loss and cash summary by the fifth working day.
+
+## Company decisions
+
+- **Body of work:** keeping the books for one-outlet neighbourhood kiryana/grocery shops with 1–5 staff from their daily cash and bank records, and closing them every month with a profit-and-loss and cash summary by the fifth working day. The first version leaves out payroll, tax filing, inventory valuation and multi-branch work.
+- **Beachhead:** one local neighbourhood/market cluster of one-outlet kiryana/grocery shops (2–3 adjacent streets or markets), reached by in-person visits and referrals. This is a hypothesis to test in steps 10–12; no buyer has been contacted yet.
+- **Business model:** sell finished work, not software. The owner pays for the closed monthly books; AI Workers do the bookkeeping, the owner approves important entries, and a qualified accountant signs what customers rely on.
+- **Entry route (PPP):** native first — build our own records in Neon and import what the shop's current records export; add QuickBooks Online/Xero adapters later only when customers need them. Revisit the route at each gate.
+- **Stage:** Idea stage. `docs/vertical-decision.md` is a draft until the Idea gate (step 15); scores of 1 and open questions there are things steps 9, 10 and 12 must test.
 
 ## Rules every session follows
 
@@ -23,6 +30,8 @@ You play three roles: my AI co-founder, my developer and my domain expert.
 ## Where things live
 
 - `CLAUDE.md`: this file, read in every session. `AGENTS.md` points Codex here.
+- `toolkit/`: the small builds from steps 2–6. `product/`: the product code, from step 16.
+- `docs/vertical-decision.md`: the chosen body of work, eight-test scores, beachhead, business model and PPP route; a draft until step 15.
 - `docs/decision-log.md`: one row per decision.
 - `evidence/`: anonymized evidence, from step 11 on.
 - `founder-bio.md`: one page on me.
