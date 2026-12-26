@@ -10,10 +10,14 @@
   "scripts": {
     "start": "tsx src/run.ts",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "eval": "promptfoo eval -c promptfooconfig.yaml --no-cache --output eval-results/dev.json",
+    "eval:heldout": "promptfoo eval -c promptfooconfig.heldout.yaml --no-cache --output eval-results/heldout.json",
+    "report": "tsx scripts/report.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "promptfoo": "^0.128.0",
     "tsx": "^4.23.16",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"

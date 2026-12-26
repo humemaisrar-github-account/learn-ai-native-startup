@@ -1,0 +1,24 @@
+description: Step 6 eval of the tiny worker on the five held-out Ledger Desk golden cases
+
+prompts:
+  - "{{task}}"
+
+providers:
+  - id: file://provider.ts
+    label: gemini-3.5-flash-lite (current)
+    config:
+      model: gemini-3.5-flash-lite
+  - id: file://provider.ts
+    label: gemini-3.1-flash-lite (cheaper)
+    config:
+      model: gemini-3.1-flash-lite
+
+tests: file://generate-tests-heldout.mjs
+
+defaultTest:
+  options:
+    provider: file://grader.ts
+    rubricPrompt: file://rubric-prompt.txt
+
+evaluateOptions:
+  maxConcurrency: 2

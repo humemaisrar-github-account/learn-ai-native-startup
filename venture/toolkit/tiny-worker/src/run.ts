@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import type { Interactions } from "@google/genai";
 import { runWorker } from "./loop.js";
 import { geminiCallModel } from "./gemini.js";
-import { MODEL } from "./pricing.js";
+import { MODEL } from "./prices.js";
 
 const TASK =
   "Shop ID: corner-kiryana-store. Suggest a category for the bank line " +

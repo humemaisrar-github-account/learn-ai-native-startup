@@ -3,7 +3,7 @@
 
 import type { Interactions } from "@google/genai";
 import { lookupCategories, type LookupCategoriesInput } from "./tool.js";
-import { costOf, tokensOf } from "./pricing.js";
+import { costOf, MODEL, tokensOf } from "./prices.js";
 
 // The caps. Written in code, because a prompt that asks the model to stop can be ignored.
 export const MAX_TURNS = 5;
@@ -35,7 +35,7 @@ export interface Trace {
   answer: string | null;
 }
 
-export async function runWorker(task: string, callModel: CallModel, day: string): Promise<Trace> {
+export async function runWorker(task: string, callModel: CallModel, day: string, model: string = MODEL): Promise<Trace> {
   // The whole conversation lives here, in my code, and is resent on every call.
   const history: Interactions.Step[] = [{ type: "user_input", content: [{ type: "text", text: task }] }];
   const trace: Trace = { task, calls: [], totalCostUsd: 0, stopReason: "turn_cap", stopDetail: "", answer: null };
@@ -48,7 +48,7 @@ export async function runWorker(task: string, callModel: CallModel, day: string)
 
     // 2. Record what it cost, before deciding anything else.
     const tokens = tokensOf(response.usage);
-    const costUsd = costOf(tokens, day);
+    const costUsd = costOf(tokens, day, model);
     trace.totalCostUsd += costUsd;
     const steps = response.steps ?? [];
     const toolCalls = steps.filter((s): s is Interactions.FunctionCallStep => s.type === "function_call");

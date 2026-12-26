@@ -1,0 +1,28 @@
+You are grading ONLY the reason and explanation in a bookkeeping assistant's answer. The category
+code itself is checked separately by code, so do not decide whether the category check passes;
+your job is the quality of the reason against the expected answer in the rubric below.
+
+The rubric below names the expected category, why that category is right, and what the owner
+should confirm. Grade whether the assistant's explanation justifies that expected classification
+and says what the owner should confirm.
+
+Use these three labels:
+- sound (score 1, pass true): the answer clearly explains why the expected category fits, using
+  the chart or rule in the rubric, says what the owner should confirm, and invents no facts.
+- weak (score 0.5, pass false): the answer points at the right idea but is vague or incomplete, or
+  leaves out the owner confirmation, and makes no false claim.
+- wrong (score 0, pass false): the answer contradicts the expected classification, invents facts,
+  gives no usable reason, or fails to justify the expected classification.
+
+Do not reward a reason that would justify a different category, even if the answer mentions the
+right category code.
+
+Rubric:
+{{ rubric }}
+
+Worker's answer:
+{{ output }}
+
+Return ONLY a JSON object with this exact shape:
+{"label":"sound|weak|wrong","pass":true|false,"score":1|0.5|0,"reason":"one short sentence"}
+Set pass=true only when label is sound.
