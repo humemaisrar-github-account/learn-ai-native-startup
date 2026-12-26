@@ -2,6 +2,8 @@
 
 Checked on 26 December 2026 with the work-checker skill. Pass and fail come from the code's report, [`step-check.md`](step-check.md) (no AI in it, saved unedited). The leads in part 2 are your AI's reading: check each quote yourself before you act on it.
 
+Follow-up, 27 December 2026: after syncing the updated Step 7 README, its instruction 2 (three questions before the first prompt) was answered by the founder and added to `NOTES.md` at lines 7 to 15. The NOTES line numbers in part 2 below are from the 26 December version; add 10 for everything from `## What I did` onward (`## What I did` is now line 17, practice lines 45 to 46, Reflection lines 48 to 52). The work-checker was re-run without saving on 27 December 2026: 0 exceptions.
+
 **Where it ran:** the founder's local fork (Qoder desktop agent), without `--run`: step 7 has no `venture/product/` yet, so there is no product typecheck or test run.
 
 ## 1. What the code found
@@ -28,6 +30,7 @@ Other leads:
 - [ ] **Round 2 claims match the files.** The Round 2 evidence points were checked: rejected beachhead candidates at line 46, "Why not software" and the scaling limit at lines 63 to 64, and the revised PPP reason at line 93 are present in `venture/docs/vertical-decision.md`.
 - [ ] **Decision-log rows now hedge untested claims.** The beachhead row (line 24) says "hypothesis to test in step 12" and the business-model row (line 25) says "I expect the buyer..." / "(hypothesis to test in step 12)"; this matches section 4 of `vertical-decision.md`.
 - [ ] **Step 7 has no product code.** So the work-checker's code report gives no typecheck or test result; the step's tests are its testing targets, checked above through the file evidence.
+- [ ] **Updated Step 7 README, instruction 2 (three questions before the first prompt).** Added after syncing upstream, with an honest note at `NOTES.md` line 9 that the answers were added on 27 December 2026 after the sync. The three answers are the founder's own: they match the file's evidence (step 4 skill and step 5 Worker exist; step 6 tiny worker 20/20 on the 20-case set at about $0.00035 per job; test 5 is 1 and no owner has been contacted yet). The README says these are ideas, not proof that anyone will pay.
 
 ## 3. Not checked
 

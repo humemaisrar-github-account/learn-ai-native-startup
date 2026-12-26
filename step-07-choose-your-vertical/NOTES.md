@@ -4,6 +4,16 @@ Done when: `venture/docs/vertical-decision.md` names one body of work for one ki
 
 Route: On my own
 
+## Three questions before naming the work
+
+Added on 27 December 2026 after syncing the updated Step 7 README. These are my own answers, written as ideas, not proof that anyone will pay; the eight tests check them.
+
+- **What can I build with AI that was impossible for me two years ago?** As one person, I can now run the whole delivery chain of a small bookkeeping firm: an expert skill whose rules are traced to primary sources (the `business-or-personal` rules from Pakistan's Income Tax Ordinance and IFRS, step 4), a tiny worker that categorises a shop's bank lines with a reason and is measured rather than guessed (20/20 on my 20-case set, about $0.00035 per job, step 6), and a secure multi-tenant cloud Worker with row-level security (step 5). Two years ago that needed a bookkeeper, a developer, a QA person and an ops person; today it is me and AI agents.
+
+- **What work that once needed a large team could one or two people and their AI agents now do, for customers in any country?** Keeping the books for small shops: daily cash and bank entries, categorising each entry with a reason, reconciliation, and a monthly close with a profit-and-loss and cash summary by the fifth working day. That work used to need a bookkeeper plus a reviewer and a back office; now one founder with AI Workers does the routine work while the owner approves important entries and a qualified accountant signs what customers rely on. The core is the same for customers in any country; only the local rules and sources change (for Pakistan, the Income Tax Ordinance; for another country, its own law and official sources).
+
+- **Who could my first ten paying customers be, and how would I reach them?** Ten owners of one-outlet neighbourhood kiryana/grocery shops (1–5 staff) in one local cluster of 2–3 adjacent streets or markets. I would map the shops, visit 2–3 days a week (5–10 shops a day), ask each owner for one nearby referral, show a sample monthly close built on made-up data, and invite them to a paid pilot. This is a hypothesis: no owner has been contacted yet (test 5 is 1, an open question for steps 10 and 12).
+
 ## What I did
 
 I kept Ledger Desk's vertical for the draft and wrote `venture/docs/vertical-decision.md` with all six sections: the body of work, the eight tests, the beachhead, the work-or-software decision, my co-founder's case against it with my answer to the strongest objection, and the PPP entry route. I scored the eight tests with evidence or a named open question for a later step (three 2s and five 1s; test 8 is 1 under the AI-expert route with the named route to a qualified accountant's signature). I chose one local neighbourhood/market cluster as the beachhead, selling finished work rather than software, and native first as the PPP route. I rewrote `venture/CLAUDE.md` as the company's instructions (under 60 lines) and recorded this step's decisions in `venture/docs/decision-log.md` with me as the decider. My co-founder argued against Ledger Desk; I confirmed I have no other tested body of work, so Ledger Desk stays the draft choice and is tested through step 12. I checked the work with the work-checker (self-test 51 of 51 tests passed; the code report is in `step-check.md`).
