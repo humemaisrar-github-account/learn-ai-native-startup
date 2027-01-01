@@ -1,0 +1,268 @@
+{
+  "format": 1,
+  "build_id": "sha256:1f9d1d4a8f03edf974e1b0bfd1a53c938051631faeb786ce5aad15c79ff257d2",
+  "ksor_version": "0.0.86",
+  "okf": {
+    "version": "0.2",
+    "commit": "ad30107c31c06aec8a7d5636e0d1058118604e6f",
+    "spec_sha256": "26aa5da029278939f914e578107242d9607d4f2dc5fe153272b82f9ed1030101"
+  },
+  "source_commit": null,
+  "dirty": true,
+  "as_of": "2026-12-27T13:34:12.822Z",
+  "drafts": "hidden",
+  "instance_sha256": "aa85f17b3b7c5dfac7bced6822b63758d1dabd429f94979a735000f91e062d68",
+  "policy_sha256": "f19868ecf3944e0d1e590d0b1b8dfa6b4c284db91e8394f1410a1425489db09b",
+  "people_sha256": "24be08067e3cbdcbcca7277c649cd910fc37e06c2ea859226d83e6b4e5cfcfe1",
+  "ledger_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "ledger_entries": [],
+  "audiences": {
+    "registry": [],
+    "viewers": {
+      "public": [
+        "public"
+      ]
+    }
+  },
+  "documents": [
+    {
+      "path": "rules/accounting-method.md",
+      "sha256": "6b5677e530c291fe665421d186e5653bb56c5899dd8544bc7ee04506ae2ea821",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/accrual-basis.md",
+      "sha256": "6da73f5d631b256f377a0efd8bf6e30fdd42be0412822002eb85c28bb1b1bce8",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/advance-payments.md",
+      "sha256": "596d582ddc6c0052255d22d8a14b01082ec2cc615fe90d028551c8677233b00b",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/asset-disposal.md",
+      "sha256": "7ce012f4fd7fd4c5e8d2791d44b2e2a21b41383770b437e3bd65ad5909040d94",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/asset-partial-business-use.md",
+      "sha256": "75974b6a9112676bab9ea56923250a8e208d0e98e3eed43f8eb9b1fb0677c70d",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/bad-debts.md",
+      "sha256": "a7d49addc39f04f6bc6fcf1f66f1b2dc3598aa15c2011a8cfeb675e23cb8a038",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/business-expense-test.md",
+      "sha256": "771917240129583992984831eb8effe9fbc31e729db230683a6e66851bc5be7b",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/cash-basis.md",
+      "sha256": "2e1604da26435511bb49fa494ca464992fc34fef79ebb91d0d12a6942e0d8d5f",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/depreciation-written-down-value.md",
+      "sha256": "30a9f53460120e3561ae7046b595962f9b9c9cdad72b0835c9cb676c74cef944",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/fines-and-penalties.md",
+      "sha256": "b762603613d8f09538d6050879cd700d98b2feac9f1a8dec02b77b4f45be1d18",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/large-cash-payments.md",
+      "sha256": "85ab7b36671647aa5ef0121142359e94d807aaf3c2b35a0df3be75ef7123bdf9",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/lasting-assets.md",
+      "sha256": "87c8aff9791547d4d5339d1cd3eed05c73baed3ac7776ad5dee6584b99b7c960",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/mixed-use-bills.md",
+      "sha256": "0c27bae838447f4720ee58fd5b44f927f2581726aae200a73dc58a76ce3e4b05",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/owner-drawings-and-contributions.md",
+      "sha256": "8f315e32106f3f7d141621e59e4c071ca8f1672778fe7b3982ce35f2f110fff4",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/owner-paid-shop-cost.md",
+      "sha256": "ff09872634dc769860071d90ad1c08b5c9680948f16431c1deafe5b96cd2c21d",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/personal-spending-not-business.md",
+      "sha256": "5f6d37f330f1f32b83dc4191bdc1ccb7857cccca9139ca931b8069532f5a6133",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/records-and-evidence.md",
+      "sha256": "585f137aa26a98fa11a878a0cf65daa0800b5ca16a19b9543de2304f51c3a874",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/refundable-deposits.md",
+      "sha256": "9f96c7a1aa3613ddfa7e1ba218b94005f1dd3ad34522e3d5323307ec7bb48ea5",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/repairs-vs-new-asset.md",
+      "sha256": "897c43d1f8c0ba125b9a3ff829749f038674b841b79c1094ec565f817f653692",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/unpaid-accrued-expense.md",
+      "sha256": "ff673fa79d0254f44c7ca5c5642d188fa8ba894b3c6f7c40d7ca6a0dc2c8dbc5",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    }
+  ],
+  "companions": [],
+  "assets": [],
+  "indexes": [
+    {
+      "path": "index.md",
+      "sha256": "3ac61e2ff626b08dd7f58cb2c9efe8c73ee5c19a8e55a7a78e32c127e2e51237"
+    },
+    {
+      "path": "rules/index.md",
+      "sha256": "49089407df4c26813ffca2702f714ca16c0f95cee6c60786b1488df4117ef5e9"
+    }
+  ],
+  "bundles": [
+    {
+      "viewer": "public",
+      "sha256": "fa8a1fbe3599d9cf7d28ddf0532099a8f2ecce1395bbc9c6299ee6aebaecb874",
+      "files": 22
+    }
+  ]
+}

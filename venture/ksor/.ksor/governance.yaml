@@ -1,0 +1,21 @@
+# The Governance Policy: who has authority over this record.
+#
+# No-human-expert route (step 8): until a qualified accountant joins, the
+# founder (human:founder) owns knowledge/rules/ and is the only actor who may
+# approve or withdraw a rule. The founder opens each rule's primary source,
+# checks it, and approves the rule herself; the AI never records an approval.
+#
+# When a qualified accountant joins: change the owner and approval authority
+# for rules/ to human:expert (the role, never personal details), have the
+# expert re-approve all twenty rules, and update people.yaml and the notes.
+version: "0.1"
+ownership:
+  - scope:
+      paths: [rules]
+    owner: human:founder
+approval_authorities:
+  - scope:
+      paths: [rules]
+    actors: [human:founder]
+takedown_authorities:
+  actors: [human:founder]
